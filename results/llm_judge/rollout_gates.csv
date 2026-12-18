@@ -1,0 +1,5 @@
+gap,support,precision,recall,tp,fp,fn,precision_ci_low,recall_ci_low,ready,phase
+unresolved,19,1.0,1.0,19,0,0,0.8318156346315496,0.8318156346315496,True,Phase 2: flag for review
+missed_entitlement,6,1.0,1.0,6,0,0,0.6096569663469354,0.6096569663469354,True,Phase 2: flag for review
+ignored_second,8,1.0,0.75,6,0,2,0.6096569663469354,0.40926987910258916,True,Phase 2: flag for review
+vague_promise,13,0.5652173913043478,1.0,13,10,0,0.3681104930501695,0.7718981569447083,False,Phase 1: shadow only

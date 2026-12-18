@@ -1,0 +1,4 @@
+method,reviews_per_day,outcome_gaps_found_per_day,share_of_all_gaps,cost_per_gap_found
+Compliance scorecard (script and disclosure only),100,0.0,0.0,
+"Random sample, reviewer judges the outcome",100,23.0,0.025,26.08695652173913
+"Detector scans everything, people review the flagged (llm_judge (read in a chat session))",100,81.48148148148148,0.08856682769726248,9.818181818181818
