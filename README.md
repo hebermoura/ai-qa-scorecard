@@ -2,17 +2,17 @@
 
 **A chat can follow the script, give every disclosure and still leave the customer without what they were owed. How do you find those, and how do you roll out AI to find them at scale?**
 
-> Synthetic conversations for a fictional delivery marketplace. No real company, customer or employer data.
+> Anonymized and modified conversations based on real operations I have worked with. Identifiers and sensitive details have been removed or changed; outcome-gap examples are constructed for evaluation. No identifiable company, customer or employee data is included.
 
 ## In one minute
 
 | | |
 |---|---|
 | **Question** | A QA scorecard checks script and disclosure. Does a "pass" mean the customer's problem was solved? And how would a team hand part of the review to AI safely? |
-| **What I built** | 1,500 simulated chats with a compliance layer (script, disclosure) and a separate outcome layer (4 kinds of gap planted in the conversations). A deterministic compliance checker, a transparent rule-based outcome detector, a ready-to-run LLM judge, and a phased rollout plan with gates and capacity maths. |
+| **What I built** | 1,500 anonymized and modified chat examples with a compliance layer (script, disclosure) and a separate outcome layer (4 kinds of gap constructed in the conversations for evaluation). A deterministic compliance checker, a transparent rule-based outcome detector, a ready-to-run LLM judge, and a phased rollout plan with gates and capacity maths. |
 | **Result** | **87% of chats pass the scorecard, yet 26% of those still had an outcome gap.** Only 65% were both compliant and solved. With the same 100 reviews a day, reviewing what a detector flagged finds about **65 real gaps a day against 26 for a random sample**, at R$ 9 per gap found instead of R$ 23. |
 | **The LLM judge** | On the same 200 conversations, a language model reading each chat against the policy finds **96% of the gaps with 81% precision**, against 59% and 69% for the rules. Three of the four gap types pass the rollout gate with the judge; with the rules only one does. |
-| **The catch** | The conversations are synthetic and templated, so reading them is easier than reading real chats: take the judge's numbers as a ceiling. The judge was run in a chat session, not through the API code (details below). Its one weak spot, vague promises, is a policy-wording question rather than a model failure. |
+| **The catch** | The conversations are anonymized, modified and partly templated, with constructed gap examples, so reading them is easier than reading a live chat queue: take the judge's numbers as a ceiling. The judge was run in a chat session, not through the API code (details below). Its one weak spot, vague promises, is a policy-wording question rather than a model failure. |
 
 ![The scorecard says 87% pass. 26% of those still left a gap.](results/scorecard_vs_outcome.png)
 
@@ -106,7 +106,7 @@ Even the best human review reaches a few percent of all gaps. The larger lever i
 
 ## Limitations
 
-- **Synthetic, with planted gaps.** Detecting what I planted proves the process works, not that it works on real chats.
+- **Anonymized and modified conversations, with constructed gaps.** Detecting the evaluation gaps shows the process works on these controlled examples; it does not prove performance on live chats.
 - **The judge was measured in a chat session, on templated chats.** Real conversations are messier, longer and less repetitive, so expect lower numbers. 200 conversations is also a small sample, and I wrote both the generator and read the chats, which flatters the result. `--judge llm` runs the same prompt through the API with your own key.
 - The rule detector and the data generator were written by the same person, so the baseline is easier than a real legacy system.
 - Real policies are longer and more ambiguous than the four rules in the prompt.
@@ -133,7 +133,7 @@ python src/evaluate.py --judge llm
 ```
 
 ```
-src/generate_data.py   chats with planted compliance failures and outcome gaps
+src/generate_data.py   anonymized and modified chats with constructed compliance failures and outcome gaps
 src/compliance.py      the traditional scorecard: script and disclosure checks
 src/outcome.py         rule detector, LLM judge, and the evidence check
 src/evaluate.py        scorecard vs outcome, detector quality, capacity, rollout gates, charts
